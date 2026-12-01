@@ -19,7 +19,6 @@ const CONFIG = {
   formMail: "chok.dee@gmx.de",
 };
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- WhatsApp-Links ---------- */
 const waUrl = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -62,15 +61,14 @@ const io = new IntersectionObserver(
 io.observe(heroCtas);
 io.observe(contact);
 
-/* ---------- Hero-Video: bei "weniger Bewegung" anhalten ---------- */
-const video = document.querySelector(".hero__video");
-if (video) {
-  if (reduceMotion) {
-    video.removeAttribute("autoplay");
-    video.pause();
-  } else {
-    video.play?.().catch(() => {});
-  }
+/* ---------- Video-Bereich: Platzhalter, bis ein echtes Video da ist ---------- */
+const film = document.querySelector("[data-film]");
+if (film) {
+  const v = film.querySelector("video");
+  const showVideo = () => film.classList.remove("is-empty");
+  // Nur wenn die Datei wirklich ein abspielbares Video ist, verschwindet der Platzhalter
+  v.addEventListener("loadedmetadata", () => { if (v.duration > 0) showVideo(); });
+  if (v.readyState >= 1 && v.duration > 0) showVideo();
 }
 
 /* ---------- Statement-Titel in Wörter teilen ---------- */
@@ -117,17 +115,14 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     .from(".stamp", { scale: 0, rotation: -120, autoAlpha: 0, duration: 1, ease: "back.out(1.6)" }, "-=0.9")
     .from(".nav__inner", { y: -16, autoAlpha: 0, duration: 0.6, clearProps: "transform" }, 0.2);
 
-  // --- Hero beim Scrollen: Video zoomt, Inhalt hebt ab ---
-  gsap.to(".hero__video", {
-    scale: 1.18,
-    ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
+  // --- Video-Bereich sanft einblenden ---
+  gsap.from(".film__frame", {
+    y: 60, autoAlpha: 0, duration: 1, ease: "power3.out",
+    scrollTrigger: { trigger: ".film__frame", start: "top 85%" },
   });
-  gsap.to(".hero__content", {
-    yPercent: -12,
-    autoAlpha: 0.15,
-    ease: "none",
-    scrollTrigger: { trigger: ".hero", start: "40% top", end: "bottom top", scrub: true },
+  gsap.from(".film__cta", {
+    y: 30, autoAlpha: 0, duration: 0.8, ease: "power3.out",
+    scrollTrigger: { trigger: ".film__cta", start: "top 92%" },
   });
 
   // --- Ticker reagiert auf Scroll-Tempo ---
@@ -192,7 +187,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   });
 
   // --- Überschriften & Eyebrows ---
-  gsap.utils.toArray(".training .h2, .times .h2, .steps .h2, .parents .h2, .faq .h2, .contact .h2").forEach((h) => {
+  gsap.utils.toArray(".film .h2, .training .h2, .times .h2, .steps .h2, .parents .h2, .faq .h2, .contact .h2").forEach((h) => {
     gsap.from(h, {
       y: 50, autoAlpha: 0, skewY: 3, duration: 1, ease: "power4.out",
       scrollTrigger: { trigger: h, start: "top 88%" },

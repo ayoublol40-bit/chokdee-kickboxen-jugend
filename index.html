@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://www.chokdeebielefeld.com/img/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <link rel="preload" as="image" href="/img/hero-poster.webp" type="image/webp" />
+  <link rel="preload" as="image" href="/img/training-ring.webp" imagesrcset="/img/training-ring-900.webp 900w, /img/training-ring.webp 1600w" imagesizes="100vw" type="image/webp" />
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-motion")</script>
 
   <script type="application/ld+json">
@@ -93,9 +93,7 @@
     <!-- HERO -->
     <section class="hero" id="start" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
-        <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="/img/hero-poster.webp">
-          <source src="/video/hero.mp4" type="video/mp4" />
-        </video>
+        <img class="hero__img" src="/img/training-ring.webp" srcset="/img/training-ring-900.webp 900w, /img/training-ring.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" fetchpriority="high" decoding="async" />
         <div class="hero__shade"></div>
       </div>
       <div class="grain" aria-hidden="true"></div>
@@ -133,7 +131,7 @@
         </div>
       </div>
 
-      <a class="hero__scroll" href="#warum" aria-label="Weiter nach unten"><span></span></a>
+      <a class="hero__scroll" href="#video" aria-label="Weiter nach unten"><span></span></a>
     </section>
 
     <!-- TICKER -->
@@ -143,6 +141,30 @@
         <span>Probetraining kostenlos</span><i>✦</i><span>8–17 Jahre</span><i>✦</i><span>Montag &amp; Mittwoch</span><i>✦</i><span>Leihausrüstung vor Ort</span><i>✦</i><span>Starke Kids. Starkes Leben.</span><i>✦</i>
       </div>
     </div>
+
+    <!-- VIDEO (zum Anschauen) -->
+    <section class="film" id="video" aria-labelledby="film-title">
+      <div class="wrap">
+        <p class="eyebrow">Einblick ins Training</p>
+        <h2 class="h2" id="film-title">Schau's dir <em>an.</em></h2>
+        <!-- Video austauschen: Datei als public/video/kickboxen.mp4 ablegen – der Platzhalter verschwindet dann automatisch -->
+        <div class="film__frame is-empty" data-film>
+          <video class="film__video" controls playsinline preload="metadata">
+            <source src="/video/kickboxen.mp4" type="video/mp4" />
+          </video>
+          <div class="film__placeholder" aria-hidden="true">
+            <span class="film__play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="film__label">Video folgt in Kürze</span>
+          </div>
+        </div>
+        <div class="film__cta">
+          <a class="btn btn--wa btn--lg" data-wa href="https://wa.me/4915786761829" target="_blank" rel="noopener">
+            <svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>
+            <span>Jetzt gratis testen</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- WARUM / STATEMENT (Farbwechsel) -->
     <section class="statement" id="warum" aria-labelledby="statement-title">
