@@ -388,7 +388,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .quote {
   position: relative; margin: -2.5rem 1rem 0 auto; max-width: 25rem; z-index: 2;
   padding: 1.5rem 1.6rem; background: var(--black); color: var(--white); border-radius: var(--radius);
-  box-shadow: inset 5px 0 0 var(--red), 0 30px 60px -30px rgba(0,0,0,.5);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.5);
+}
+.quote::before {
+  content: "\201E"; position: absolute; top: -2.2rem; left: 1.2rem;
+  font-family: var(--display); font-weight: 900; font-style: italic; font-size: 5.5rem; line-height: 1; color: var(--red);
 }
 .quote p { font-family: var(--display); font-weight: 700; font-style: italic; font-size: 1.45rem; line-height: 1.15; }
 .quote footer { margin-top: .7rem; font-size: .9rem; color: var(--muted); }

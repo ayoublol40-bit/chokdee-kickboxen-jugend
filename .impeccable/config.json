@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T17:01:50.619Z",
+        "reason": "Claude: false positive – sizes come from src/style.css (H1 up to 13.5rem, H2 up to 5.4rem vs body 1.06rem); verified in Playwright screenshots"
+      }
+    ]
+  }
+}
