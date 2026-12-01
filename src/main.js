@@ -37,8 +37,8 @@ let lastY = window.scrollY;
 const onScroll = () => {
   const y = window.scrollY;
   nav.classList.toggle("is-solid", y > 40);
-  nav.classList.toggle("is-hidden", y > 400 && y > lastY + 4);
-  if (y < lastY - 4) nav.classList.remove("is-hidden");
+  if (Math.abs(y - lastY) < 6) return;
+  nav.classList.toggle("is-hidden", y > 400 && y > lastY);
   lastY = y;
 };
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -115,7 +115,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     .from(".hero__ctas > *", { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, "-=0.55")
     .from(".hero__facts li", { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, "-=0.5")
     .from(".stamp", { scale: 0, rotation: -120, autoAlpha: 0, duration: 1, ease: "back.out(1.6)" }, "-=0.9")
-    .from(".nav__inner > *", { y: -16, autoAlpha: 0, duration: 0.6, stagger: 0.06 }, 0.2);
+    .from(".nav__inner", { y: -16, autoAlpha: 0, duration: 0.6, clearProps: "transform" }, 0.2);
 
   // --- Hero beim Scrollen: Video zoomt, Inhalt hebt ab ---
   gsap.to(".hero__video", {
