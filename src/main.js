@@ -17,6 +17,8 @@ const CONFIG = {
   // Leer lassen = Formular öffnet das E-Mail-Programm mit fertiger Nachricht.
   formEndpoint: "",
   formMail: "chok.dee@gmx.de",
+  // Tempo des Hintergrund-Videos im Hero (1 = normal, 0.6 = deutlich langsamer)
+  heroVideoSpeed: 0.6,
 };
 
 
@@ -60,6 +62,21 @@ const io = new IntersectionObserver(
 );
 io.observe(heroCtas);
 io.observe(contact);
+
+/* ---------- Hero-Hintergrundvideo (langsam, stumm) ---------- */
+const heroVideo = document.querySelector(".hero__video");
+if (heroVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroVideo.addEventListener("loadedmetadata", () => {
+    if (!(heroVideo.duration > 0)) return;
+    heroVideo.playbackRate = CONFIG.heroVideoSpeed;
+    heroVideo.play().catch(() => {});
+  });
+  heroVideo.addEventListener("playing", () => {
+    heroVideo.playbackRate = CONFIG.heroVideoSpeed;
+    heroVideo.classList.add("is-playing");
+  });
+  heroVideo.load();
+}
 
 /* ---------- Video-Bereich: Platzhalter, bis ein echtes Video da ist ---------- */
 const film = document.querySelector("[data-film]");
